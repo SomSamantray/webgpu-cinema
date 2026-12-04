@@ -1,0 +1,25 @@
+{
+  "name": "webgpu-cinema-scene",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "verify": "node scripts/verify-webgpu.mjs --dist dist/index.html --out .tmp/verify --refs refs",
+    "capture": "node scripts/capture-master.mjs --dist dist/index.html --out output/scene-4k60.mp4 --audit-report .tmp/verify/audit-report.json --preset 4k",
+    "capture:2k": "node scripts/capture-master.mjs --dist dist/index.html --out output/scene-2k60.mp4 --audit-report .tmp/verify/audit-report.json --preset 2k",
+    "capture:4k": "node scripts/capture-master.mjs --dist dist/index.html --out output/scene-4k60.mp4 --audit-report .tmp/verify/audit-report.json --preset 4k",
+    "capture:8k": "node scripts/capture-master.mjs --dist dist/index.html --out output/scene-8k60-hevc.mp4 --audit-report .tmp/verify/audit-report.json --preset 8k",
+    "capture:stills-8k": "node scripts/capture-master.mjs --dist dist/index.html --out output/stills-8k --audit-report .tmp/verify/audit-report.json --stills-8k"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright": "^1.52.0",
+    "vite": "^6.2.0",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}
